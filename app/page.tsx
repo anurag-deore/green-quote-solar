@@ -1,5 +1,5 @@
 import Image from "next/image";
-import DatabaseStatus from "@/components/DatabaseStatus";
+import DatabaseStatus from "@/components/common/DatabaseStatus";
 
 export default function Home() {
   return (
