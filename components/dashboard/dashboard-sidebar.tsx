@@ -31,22 +31,7 @@ export default function DashboardSidebar({ session }: DashboardSidebarProps) {
       name: 'All Quotes',
       href: '/admin/quotes',
       icon: FileText,
-    },
-    {
-      name: 'Users',
-      href: '/admin/users',
-      icon: Users,
-    },
-    {
-      name: 'Analytics',
-      href: '/admin/analytics',
-      icon: BarChart3,
-    },
-    {
-      name: 'Settings',
-      href: '/admin/settings',
-      icon: Settings,
-    },
+    }
   ]
 
   const navigation = session.user.role === 'ADMIN' ? adminNavigation : userNavigation
