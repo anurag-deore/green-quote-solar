@@ -37,7 +37,8 @@ export default function LoginForm() {
         toast.error('Invalid credentials')
       } else {
         toast.success('Logged in successfully')
-        router.push('/dashboard')
+        // Let middleware handle the redirect based on user role
+        router.push('/quotes')
         router.refresh()
       }
     } catch (error) {
