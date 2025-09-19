@@ -260,7 +260,11 @@ export default function AdminQuotesDashboard() {
               </thead>
               <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredAndSortedQuotes.map((quote) => (
-                  <tr key={quote.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr 
+                    key={quote.id} 
+                    className="hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer" 
+                    onClick={() => window.location.href = `/admin/quotes/${quote.id}`}
+                  >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900 dark:text-white">{quote.user.fullName}</div>
                       <div className="text-sm text-gray-500 dark:text-gray-300">{quote.user.email}</div>
