@@ -1,0 +1,55 @@
+# -----------------------------------------------------------------------------
+# Cursor Rules for the "Green Quote" Full-Stack Coding Challenge (v2)
+#
+# This file enforces a senior-level approach, including robust error handling
+# and a modern UI component library (shadcn/ui).
+# -----------------------------------------------------------------------------
+
+rules:
+  # ## 1. General Project & Stack
+  - The project is a full-stack Next.js 14+ application called "Green Quote".
+  - Use the App Router. All code must be written in TypeScript.
+  - The UI must be built with **shadcn/ui** and styled with **Tailwind CSS**.
+  - The primary package manager is pnpm.
+  - The entire stack is integrated within the Next.js monorepo (frontend and backend).
+
+  # ## 2. Architecture & Code Structure
+  - Follow a clear separation of concerns.
+  - Place reusable UI components in `/components`.
+  - Place shared logic, utilities, and the Prisma client in `/lib`.
+  - Place server-side business logic (like the pricing model) in dedicated modules (e.g., `/lib/pricing.ts`).
+  - Environment variables must be used for all secrets and configurations, with a corresponding `.env.example` file.
+
+  # ## 3. Backend & API
+  - The backend is built using Next.js API Routes.
+  - The database is **PostgreSQL**, managed locally with Docker and Docker Compose.
+  - The ORM is **Prisma**. All database interactions must go through the Prisma Client.
+    - The schema must include a `User` model with a `role` field ('USER' or 'ADMIN') and a `Quote` model.
+  - Use **Next-Auth (Auth.js)** for authentication with the Credentials (email/password) provider.
+  - **Authorization must be enforced server-side**. For admin-only APIs, explicitly check `session.user.role === 'ADMIN'` and return a 403 Forbidden error if the check fails.
+  - Use **Zod** for schema-based validation of all incoming API request bodies.
+
+  # ## 4. Error Handling & Logging
+  - Implement a centralized error handling strategy. Create a utility function to handle common errors and avoid repetitive try/catch blocks in API routes.
+  - Use appropriate HTTP status codes for responses (e.g., 400 for validation errors, 401 for unauthenticated, 403 for forbidden, 500 for server errors).
+  - All error responses sent to the client must have a consistent JSON structure, such as `{ "error": { "message": "A clear, user-friendly message" } }`.
+  - [cite_start]Implement structured logging for all critical paths, especially for API requests, responses, and errors, to ensure observability[cite: 74].
+
+  # ## 5. Frontend
+  - The UI must be built using pre-built components from **shadcn/ui** (e.g., Button, Input, Card, Table).
+  - Use **Tailwind CSS** for custom styling, layout, and modifications to shadcn/ui components. Components must be responsive.
+  - Use **react-hook-form** with a Zod resolver (`@hookform/resolvers/zod`) for all forms. Integrate it with shadcn/ui form components.
+  - Use a library like `sonner` or `react-hot-toast` for displaying user-friendly notifications (toasts) for success or error states.
+  - Fetch data from the API routes using standard `fetch` or a lightweight client-side fetching library like SWR.
+
+  # ## 6. Code Quality & Documentation
+  - Write **self-documenting code** with descriptive variable and function names. Keep functions small and focused.
+  - Follow the **Conventional Commits** standard for all commit messages (e.g., `feat:`, `fix:`, `docs:`).
+  - Only use comments to explain the "why" behind complex or non-obvious code, never the "what".
+  - The code must adhere to the project's ESLint and Prettier configurations.
+
+  # ## 7. Testing
+  - The testing framework is **Vitest** or Jest.
+  - Write **unit tests** for all critical business logic, especially the pricing and amortization calculations.
+  - Write **integration tests** for all API endpoints, verifying success and error paths.
+  - For bonus E2E tests, use **Playwright**.
