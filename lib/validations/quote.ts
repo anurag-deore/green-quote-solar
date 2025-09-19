@@ -13,7 +13,7 @@ export const quoteCreateSchema = quoteSchema.extend({
   systemPrice: z.number().min(1, "System price must be at least $1"),
   principalUsed: z.number().min(0, "Principal cannot be negative"),
   riskBand: z.enum(["A", "B", "C"]),
-  offers: z.record(z.any()).optional(),
+  offers: z.record(z.string(), z.any()).optional(),
 })
 
 export type QuoteInput = z.infer<typeof quoteSchema>

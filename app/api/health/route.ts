@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db/prisma'
 
 export async function GET() {
   try {
-    // Test database connection by running a simple query
+    // Test database connection
     await prisma.$queryRaw`SELECT 1`
     
     return NextResponse.json({
@@ -12,8 +12,6 @@ export async function GET() {
       timestamp: new Date().toISOString()
     })
   } catch (error) {
-    console.error('Database connection failed:', error)
-    
     return NextResponse.json(
       {
         status: 'unhealthy',
@@ -21,7 +19,7 @@ export async function GET() {
         error: error instanceof Error ? error.message : 'Unknown error',
         timestamp: new Date().toISOString()
       },
-      { status: 500 }
+      { status: 503 }
     )
   }
 }

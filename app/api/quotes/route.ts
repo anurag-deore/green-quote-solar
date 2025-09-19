@@ -4,12 +4,22 @@ import { authOptions } from '@/lib/auth/config'
 import { prisma } from '@/lib/db/prisma'
 import { quoteSchema } from '@/lib/validations/quote'
 import { calculatePricing } from '@/lib/services/pricing'
+import { 
+  logError,
+  logSecurityEvent 
+} from '@/lib/utils/logger'
 
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
 
     if (!session) {
+      logSecurityEvent('unauthorized_access_attempt', {
+        method: 'GET',
+        url: request.url,
+        ip: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip')
+      })
+      
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -20,7 +30,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ quotes })
   } catch (error) {
-    console.error('Failed to fetch quotes:', error)
+    logError(error as Error, 'Failed to fetch quotes')
     return NextResponse.json(
       { error: 'Failed to fetch quotes' },
       { status: 500 }
@@ -33,6 +43,12 @@ export async function POST(request: NextRequest) {
     const session = await getServerSession(authOptions)
 
     if (!session) {
+      logSecurityEvent('unauthorized_access_attempt', {
+        method: 'POST',
+        url: request.url,
+        ip: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip')
+      })
+      
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -76,7 +92,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ quote }, { status: 201 })
   } catch (error) {
-    console.error('Failed to create quote:', error)
+    logError(error as Error, 'Failed to create quote')
 
     if (error instanceof Error && error.name === 'ZodError') {
       return NextResponse.json(

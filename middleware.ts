@@ -1,5 +1,6 @@
 import { withAuth } from "next-auth/middleware"
 import { NextResponse } from "next/server"
+import { logSecurityEvent } from "@/lib/utils/logger"
 
 export default withAuth(
   function middleware(req) {
@@ -18,9 +19,21 @@ export default withAuth(
     // Admin-only routes
     if (pathname.startsWith('/admin')) {
       if (!token) {
+        // Log unauthorized access attempt
+        logSecurityEvent('unauthorized_admin_access', {
+          path: pathname,
+          ip: req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip'),
+        })
         return NextResponse.redirect(new URL('/login', req.url))
       }
       if (token.role !== 'ADMIN') {
+        // Log unauthorized admin access by regular user
+        logSecurityEvent('unauthorized_admin_access', {
+          path: pathname,
+          userId: token.sub,
+          userRole: token.role,
+          ip: req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip'),
+        })
         return NextResponse.redirect(new URL('/quotes', req.url))
       }
     }
