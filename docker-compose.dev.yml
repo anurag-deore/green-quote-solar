@@ -1,34 +1,42 @@
-# Development Docker Compose - Only services, not the app
+# Development Docker Compose - Database and development tools
 services:
   # PostgreSQL Database
   db:
     image: postgres:15-alpine
     restart: always
     environment:
-      - POSTGRES_DB=green_quote_solar
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=${POSTGRES_DB:-green_quote_solar}
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-password}
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - dev-network
 
   # pgAdmin for database management (optional)
   pgadmin:
     image: dpage/pgadmin4:latest
     restart: always
     environment:
-      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
-      - PGADMIN_DEFAULT_PASSWORD=admin
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL:-admin@admin.com}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD:-admin}
     ports:
-      - "8080:80"
+      - '8080:80'
     depends_on:
       - db
+    networks:
+      - dev-network
 
 volumes:
   postgres_data:
+
+networks:
+  dev-network:
+    driver: bridge
