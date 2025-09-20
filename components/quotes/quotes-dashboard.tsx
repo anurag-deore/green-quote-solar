@@ -4,22 +4,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Plus, FileText, DollarSign } from 'lucide-react'
 import Link from 'next/link'
-
-interface Quote {
-  id: string
-  fullName: string
-  email: string
-  address: string
-  monthlyConsumptionKwh: number
-  systemSizeKw: number
-  systemPrice: number
-  riskBand: string
-  createdAt: string
-}
-
-interface QuotesDashboardProps {
-  userId: string
-}
+import type { Quote, QuotesDashboardProps } from '@/lib/types'
 
 export default function QuotesDashboard({ userId }: QuotesDashboardProps) {
   const [quotes, setQuotes] = useState<Quote[]>([])

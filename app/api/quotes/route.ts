@@ -8,6 +8,12 @@ import {
   logError,
   logSecurityEvent 
 } from '@/lib/utils/logger'
+import type { 
+  QuoteListResponse, 
+  QuoteCreateResponse, 
+  CreateQuoteRequest,
+  ErrorResponse 
+} from '@/lib/types'
 
 export async function GET(request: NextRequest) {
   try {
@@ -28,13 +34,12 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'desc' }
     })
 
-    return NextResponse.json({ quotes })
+    const response: QuoteListResponse = { quotes }
+    return NextResponse.json(response)
   } catch (error) {
     logError(error as Error, 'Failed to fetch quotes')
-    return NextResponse.json(
-      { error: 'Failed to fetch quotes' },
-      { status: 500 }
-    )
+    const errorResponse: ErrorResponse = { error: { message: 'Failed to fetch quotes' } }
+    return NextResponse.json(errorResponse, { status: 500 })
   }
 }
 
@@ -52,7 +57,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const body = await request.json()
+    const body = await request.json() as CreateQuoteRequest
 
     // Validate input with Zod
     const validatedData = quoteSchema.parse(body)
@@ -90,21 +95,23 @@ export async function POST(request: NextRequest) {
       }
     })
 
-    return NextResponse.json({ quote }, { status: 201 })
+    const response: QuoteCreateResponse = { quote }
+    return NextResponse.json(response, { status: 201 })
   } catch (error) {
     logError(error as Error, 'Failed to create quote')
 
     if (error instanceof Error && error.name === 'ZodError') {
-      return NextResponse.json(
-        { error: 'Invalid input data', details: error.message },
-        { status: 400 }
-      )
+      const errorResponse: ErrorResponse = { 
+        error: { 
+          message: 'Invalid input data', 
+          details: error.message 
+        } 
+      }
+      return NextResponse.json(errorResponse, { status: 400 })
     }
 
-    return NextResponse.json(
-      { error: 'Failed to create quote' },
-      { status: 500 }
-    )
+    const errorResponse: ErrorResponse = { error: { message: 'Failed to create quote' } }
+    return NextResponse.json(errorResponse, { status: 500 })
   }
 }
 

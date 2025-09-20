@@ -1,10 +1,7 @@
 'use client'
 
 import { SessionProvider } from 'next-auth/react'
-
-interface AuthProviderProps {
-  children: React.ReactNode
-}
+import type { AuthProviderProps } from '@/lib/types'
 
 export default function AuthProvider({ children }: AuthProviderProps) {
   return <SessionProvider>{children}</SessionProvider>

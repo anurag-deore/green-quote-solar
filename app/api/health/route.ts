@@ -1,25 +1,25 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db/prisma'
+import type { HealthCheckResponse } from '@/lib/types'
 
 export async function GET() {
   try {
     // Test database connection
     await prisma.$queryRaw`SELECT 1`
     
-    return NextResponse.json({
+    const response: HealthCheckResponse = {
       status: 'healthy',
       database: 'connected',
       timestamp: new Date().toISOString()
-    })
+    }
+    return NextResponse.json(response)
   } catch (error) {
-    return NextResponse.json(
-      {
-        status: 'unhealthy',
-        database: 'disconnected',
-        error: error instanceof Error ? error.message : 'Unknown error',
-        timestamp: new Date().toISOString()
-      },
-      { status: 503 }
-    )
+    const response: HealthCheckResponse = {
+      status: 'unhealthy',
+      database: 'disconnected',
+      error: error instanceof Error ? error.message : 'Unknown error',
+      timestamp: new Date().toISOString()
+    }
+    return NextResponse.json(response, { status: 503 })
   }
 }

@@ -3,12 +3,7 @@ import { redirect, notFound } from 'next/navigation'
 import { authOptions } from '@/lib/auth/config'
 import { prisma } from '@/lib/db/prisma'
 import QuoteDetails from '@/components/quotes/quote-details'
-
-interface QuoteDetailPageProps {
-  params: {
-    id: string
-  }
-}
+import type { QuoteDetailPageProps } from '@/lib/types'
 
 export default async function QuoteDetailPage({ params }: QuoteDetailPageProps) {
   const session = await getServerSession(authOptions)

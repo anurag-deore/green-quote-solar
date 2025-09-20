@@ -1,14 +1,12 @@
 'use client'
 
+import { FileText, Settings, Users, BarChart3, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { cn } from '@/lib/utils'
-import { FileText, Settings, Users, BarChart3, Plus } from 'lucide-react'
 import type { Session } from 'next-auth'
 
-interface DashboardSidebarProps {
-  session: Session
-}
+import { cn } from '@/lib/utils'
+import type { DashboardSidebarProps } from '@/lib/types'
 
 export default function DashboardSidebar({ session }: DashboardSidebarProps) {
   const pathname = usePathname()

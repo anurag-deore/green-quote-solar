@@ -1,27 +1,10 @@
 'use client'
 
 import { ArrowLeft, MapPin, Zap, DollarSign, Calendar, CreditCard } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
-interface Quote {
-  id: string
-  fullName: string
-  email: string
-  address: string
-  monthlyConsumptionKwh: number
-  systemSizeKw: number
-  downPayment: number
-  systemPrice: number
-  principalUsed: number
-  riskBand: string
-  offers: any
-  createdAt: string
-}
-
-interface QuoteDetailsProps {
-  quote: Quote
-}
+import { Button } from '@/components/ui/button'
+import type { QuoteDetailsProps } from '@/lib/types'
 
 export default function QuoteDetails({ quote }: QuoteDetailsProps) {
   const offers = quote.offers as Record<string, {

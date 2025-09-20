@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { prisma } from '@/lib/db/prisma'
 import { registerSchema } from '@/lib/validations/auth'
+import type { RegisterRequest, RegisterResponse, ErrorResponse } from '@/lib/types'
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
+    const body = await request.json() as RegisterRequest
     
     // Validate input with Zod
     const validatedData = registerSchema.parse(body)
@@ -16,10 +17,8 @@ export async function POST(request: NextRequest) {
     })
     
     if (existingUser) {
-      return NextResponse.json(
-        { error: 'User with this email already exists' },
-        { status: 400 }
-      )
+      const errorResponse: ErrorResponse = { error: { message: 'User with this email already exists' } }
+      return NextResponse.json(errorResponse, { status: 400 })
     }
     
     // Hash password
@@ -42,27 +41,32 @@ export async function POST(request: NextRequest) {
       }
     })
     
-    return NextResponse.json(
-      { 
-        message: 'User created successfully',
-        user 
-      },
-      { status: 201 }
-    )
+    const response: RegisterResponse = {
+      message: 'User created successfully',
+      user: {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        isAdmin: user.isAdmin,
+        createdAt: user.createdAt
+      }
+    }
+    return NextResponse.json(response, { status: 201 })
     
   } catch (error) {
     console.error('Registration failed:', error)
     
     if (error instanceof Error && error.name === 'ZodError') {
-      return NextResponse.json(
-        { error: 'Invalid input data', details: error.message },
-        { status: 400 }
-      )
+      const errorResponse: ErrorResponse = { 
+        error: { 
+          message: 'Invalid input data', 
+          details: error.message 
+        } 
+      }
+      return NextResponse.json(errorResponse, { status: 400 })
     }
     
-    return NextResponse.json(
-      { error: 'Registration failed' },
-      { status: 500 }
-    )
+    const errorResponse: ErrorResponse = { error: { message: 'Registration failed' } }
+    return NextResponse.json(errorResponse, { status: 500 })
   }
 }

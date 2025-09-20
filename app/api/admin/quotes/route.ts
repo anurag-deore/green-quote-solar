@@ -1,19 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
+
 import { authOptions } from '@/lib/auth/config'
 import { prisma } from '@/lib/db/prisma'
+import type { QuoteListResponse, ErrorResponse } from '@/lib/types'
 
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
     
     if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      const errorResponse: ErrorResponse = { error: { message: 'Unauthorized' } }
+      return NextResponse.json(errorResponse, { status: 401 })
     }
 
     // Only admins can access all quotes
     if (session.user.role !== 'ADMIN') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      const errorResponse: ErrorResponse = { error: { message: 'Forbidden' } }
+      return NextResponse.json(errorResponse, { status: 403 })
     }
 
     const quotes = await prisma.quote.findMany({
@@ -28,12 +32,11 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'desc' }
     })
 
-    return NextResponse.json({ quotes })
+    const response: QuoteListResponse = { quotes }
+    return NextResponse.json(response)
   } catch (error) {
     console.error('Failed to fetch all quotes:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch quotes' },
-      { status: 500 }
-    )
+    const errorResponse: ErrorResponse = { error: { message: 'Failed to fetch quotes' } }
+    return NextResponse.json(errorResponse, { status: 500 })
   }
 }

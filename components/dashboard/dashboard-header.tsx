@@ -1,14 +1,11 @@
 'use client'
 
+import { Leaf, LogOut, User } from 'lucide-react'
 import { signOut } from 'next-auth/react'
-import { Button } from '@/components/ui/button'
-import { LogOut, User, Sun, Leaf } from 'lucide-react'
-import { ThemeToggle } from '@/components/ui/theme-toggle'
-import type { Session } from 'next-auth'
 
-interface DashboardHeaderProps {
-  session: Session
-}
+import { Button } from '@/components/ui/button'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+import type { DashboardHeaderProps } from '@/lib/types'
 
 export default function DashboardHeader({ session }: DashboardHeaderProps) {
   const handleSignOut = () => {
