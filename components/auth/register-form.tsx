@@ -41,77 +41,78 @@ export default function RegisterForm() {
 
       toast.success('Account created successfully! Please sign in.')
       router.push('/login')
-    } catch (error) {
-      console.error('Registration failed:', error)
-      toast.error(error instanceof Error ? error.message : 'Registration failed')
+    } catch {
+      toast.error('Registration failed')
     } finally {
       setIsLoading(false)
     }
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="space-y-2">
-        <label htmlFor="fullName" className="text-sm font-medium">
+    <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
+      <div className='space-y-2'>
+        <label htmlFor='fullName' className='text-sm font-medium'>
           Full Name
         </label>
         <Input
-          id="fullName"
-          type="text"
-          placeholder="Enter your full name"
+          id='fullName'
+          type='text'
+          placeholder='Enter your full name'
           {...register('fullName')}
         />
         {errors.fullName && (
-          <p className="text-sm text-destructive">{errors.fullName.message}</p>
+          <p className='text-destructive text-sm'>{errors.fullName.message}</p>
         )}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium">
+      <div className='space-y-2'>
+        <label htmlFor='email' className='text-sm font-medium'>
           Email Address
         </label>
         <Input
-          id="email"
-          type="email"
-          placeholder="Enter your email"
+          id='email'
+          type='email'
+          placeholder='Enter your email'
           {...register('email')}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p className='text-destructive text-sm'>{errors.email.message}</p>
         )}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="password" className="text-sm font-medium">
+      <div className='space-y-2'>
+        <label htmlFor='password' className='text-sm font-medium'>
           Password
         </label>
         <Input
-          id="password"
-          type="password"
-          placeholder="Enter your password"
+          id='password'
+          type='password'
+          placeholder='Enter your password'
           {...register('password')}
         />
         {errors.password && (
-          <p className="text-sm text-destructive">{errors.password.message}</p>
+          <p className='text-destructive text-sm'>{errors.password.message}</p>
         )}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="confirmPassword" className="text-sm font-medium">
+      <div className='space-y-2'>
+        <label htmlFor='confirmPassword' className='text-sm font-medium'>
           Confirm Password
         </label>
         <Input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm your password"
+          id='confirmPassword'
+          type='password'
+          placeholder='Confirm your password'
           {...register('confirmPassword')}
         />
         {errors.confirmPassword && (
-          <p className="text-sm text-destructive">{errors.confirmPassword.message}</p>
+          <p className='text-destructive text-sm'>
+            {errors.confirmPassword.message}
+          </p>
         )}
       </div>
 
-      <Button type="submit" className="w-full" disabled={isLoading}>
+      <Button type='submit' className='w-full' disabled={isLoading}>
         {isLoading ? 'Creating Account...' : 'Create Account'}
       </Button>
     </form>

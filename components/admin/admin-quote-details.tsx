@@ -2,13 +2,13 @@
 
 import {
   ArrowLeft,
-  MapPin,
-  Zap,
-  DollarSign,
   Calendar,
   CreditCard,
-  User,
+  DollarSign,
   Mail,
+  MapPin,
+  User,
+  Zap,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -17,16 +17,6 @@ import { Offer } from '@/lib/services/pricing'
 import type { AdminQuoteDetailsProps } from '@/lib/types'
 
 export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
-  const offers = quote.offers as Record<
-    string,
-    {
-      termYears: number
-      apr: number
-      principalUsed: number
-      monthlyPayment: number
-    }
-  >
-
   // Ensure offers is properly parsed
   const parsedOffers: Offer[] =
     typeof quote.offers === 'string' ? JSON.parse(quote.offers) : quote.offers

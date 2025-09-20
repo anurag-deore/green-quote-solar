@@ -1,3 +1,5 @@
+import { JsonValue } from '@prisma/client/runtime/library'
+
 export interface Quote {
   id: string
   fullName: string
@@ -9,7 +11,7 @@ export interface Quote {
   systemPrice: number
   principalUsed: number
   riskBand: string
-  offers: any
+  offers: JsonValue
   createdAt: string | Date
   user?: {
     fullName: string

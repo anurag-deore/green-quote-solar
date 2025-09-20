@@ -5,7 +5,9 @@ import { prisma } from '@/lib/db/prisma'
 import QuoteDetails from '@/components/quotes/quote-details'
 import type { QuoteDetailPageProps } from '@/lib/types'
 
-export default async function QuoteDetailPage({ params }: QuoteDetailPageProps) {
+export default async function QuoteDetailPage({
+  params,
+}: QuoteDetailPageProps) {
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -17,9 +19,11 @@ export default async function QuoteDetailPage({ params }: QuoteDetailPageProps) 
     redirect('/admin/quotes')
   }
 
+  const { id } = await params
+
   const quote = await prisma.quote.findFirst({
     where: {
-      id: params.id,
+      id,
       userId: session.user.id, // Ensure user can only see their own quotes
     },
   })
@@ -29,7 +33,7 @@ export default async function QuoteDetailPage({ params }: QuoteDetailPageProps) 
   }
 
   return (
-    <div className="container mx-auto py-8">
+    <div className='container mx-auto py-8'>
       <QuoteDetails quote={quote} />
     </div>
   )

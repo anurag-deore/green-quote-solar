@@ -30,15 +30,15 @@ export interface AdminQuotesDashboardProps {
 
 // Page Props
 export interface QuoteDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export interface AdminQuoteDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 // Provider Props

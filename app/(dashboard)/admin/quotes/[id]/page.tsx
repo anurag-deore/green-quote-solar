@@ -5,7 +5,9 @@ import { prisma } from '@/lib/db/prisma'
 import AdminQuoteDetails from '@/components/admin/admin-quote-details'
 import type { AdminQuoteDetailPageProps } from '@/lib/types'
 
-export default async function AdminQuoteDetailPage({ params }: AdminQuoteDetailPageProps) {
+export default async function AdminQuoteDetailPage({
+  params,
+}: AdminQuoteDetailPageProps) {
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -17,18 +19,20 @@ export default async function AdminQuoteDetailPage({ params }: AdminQuoteDetailP
     redirect('/quotes')
   }
 
+  const { id } = await params
+
   const quote = await prisma.quote.findUnique({
     where: {
-      id: params.id,
+      id,
     },
     include: {
       user: {
         select: {
           fullName: true,
           email: true,
-        }
-      }
-    }
+        },
+      },
+    },
   })
 
   if (!quote) {
@@ -36,7 +40,7 @@ export default async function AdminQuoteDetailPage({ params }: AdminQuoteDetailP
   }
 
   return (
-    <div className="container mx-auto py-8">
+    <div className='container mx-auto py-8'>
       <AdminQuoteDetails quote={quote} />
     </div>
   )

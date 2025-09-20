@@ -1,12 +1,11 @@
 'use client'
 
-import { FileText, Settings, Users, BarChart3, Plus } from 'lucide-react'
+import { FileText, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import type { Session } from 'next-auth'
 
-import { cn } from '@/lib/utils'
 import type { DashboardSidebarProps } from '@/lib/types'
+import { cn } from '@/lib/utils'
 
 export default function DashboardSidebar({ session }: DashboardSidebarProps) {
   const pathname = usePathname()
@@ -29,29 +28,30 @@ export default function DashboardSidebar({ session }: DashboardSidebarProps) {
       name: 'All Quotes',
       href: '/admin/quotes',
       icon: FileText,
-    }
+    },
   ]
 
-  const navigation = session.user.role === 'ADMIN' ? adminNavigation : userNavigation
+  const navigation =
+    session.user.role === 'ADMIN' ? adminNavigation : userNavigation
 
   return (
-    <aside className="w-64 bg-sidebar shadow-sm border-r border-sidebar-border min-h-screen">
-      <nav className="p-6">
-        <ul className="space-y-2">
-          {navigation.map((item) => {
+    <aside className='bg-sidebar border-sidebar-border min-h-screen w-64 border-r shadow-sm'>
+      <nav className='p-6'>
+        <ul className='space-y-2'>
+          {navigation.map(item => {
             const isActive = pathname === item.href
             return (
               <li key={item.name}>
                 <Link
                   href={item.href}
                   className={cn(
-                    'flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                    'flex items-center space-x-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                   )}
                 >
-                  <item.icon className="h-5 w-5" />
+                  <item.icon className='h-5 w-5' />
                   <span>{item.name}</span>
                 </Link>
               </li>

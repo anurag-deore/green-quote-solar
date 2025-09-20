@@ -5,12 +5,14 @@ import { authOptions } from '@/lib/auth/config'
 import { prisma } from '@/lib/db/prisma'
 import type { QuoteListResponse, ErrorResponse } from '@/lib/types'
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
-    
+
     if (!session) {
-      const errorResponse: ErrorResponse = { error: { message: 'Unauthorized' } }
+      const errorResponse: ErrorResponse = {
+        error: { message: 'Unauthorized' },
+      }
       return NextResponse.json(errorResponse, { status: 401 })
     }
 
@@ -25,18 +27,20 @@ export async function GET(request: NextRequest) {
         user: {
           select: {
             fullName: true,
-            email: true
-          }
-        }
+            email: true,
+          },
+        },
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
     })
 
     const response: QuoteListResponse = { quotes }
     return NextResponse.json(response)
   } catch (error) {
     console.error('Failed to fetch all quotes:', error)
-    const errorResponse: ErrorResponse = { error: { message: 'Failed to fetch quotes' } }
+    const errorResponse: ErrorResponse = {
+      error: { message: 'Failed to fetch quotes' },
+    }
     return NextResponse.json(errorResponse, { status: 500 })
   }
 }

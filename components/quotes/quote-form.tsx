@@ -1,10 +1,10 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { useSession } from 'next-auth/react'
-import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -48,11 +48,8 @@ export default function QuoteForm() {
       const result = await response.json()
       toast.success('Quote created successfully!')
       router.push(`/quotes/${result.quote.id}`)
-    } catch (error) {
-      console.error('Failed to create quote:', error)
-      toast.error(
-        error instanceof Error ? error.message : 'Failed to create quote'
-      )
+    } catch {
+      toast.error('Failed to create quote')
     } finally {
       setIsLoading(false)
     }
@@ -60,12 +57,12 @@ export default function QuoteForm() {
 
   return (
     <div className='mx-auto max-w-2xl'>
-      <div className='rounded-lg border border-border bg-card p-6 shadow-sm'>
+      <div className='border-border bg-card rounded-lg border p-6 shadow-sm'>
         <div className='mb-6'>
-          <h2 className='text-2xl font-bold text-foreground'>
+          <h2 className='text-foreground text-2xl font-bold'>
             Get Your Solar Quote
           </h2>
-          <p className='mt-2 text-muted-foreground'>
+          <p className='text-muted-foreground mt-2'>
             Fill out the form below to get personalized solar financing options
           </p>
         </div>
@@ -75,7 +72,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='fullName'
-                className='text-sm font-medium text-foreground'
+                className='text-foreground text-sm font-medium'
               >
                 Full Name *
               </label>
@@ -86,7 +83,7 @@ export default function QuoteForm() {
                 {...register('fullName')}
               />
               {errors.fullName && (
-                <p className='text-sm text-destructive'>
+                <p className='text-destructive text-sm'>
                   {errors.fullName.message}
                 </p>
               )}
@@ -95,7 +92,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='email'
-                className='text-sm font-medium text-foreground'
+                className='text-foreground text-sm font-medium'
               >
                 Email Address *
               </label>
@@ -106,7 +103,9 @@ export default function QuoteForm() {
                 {...register('email')}
               />
               {errors.email && (
-                <p className='text-sm text-destructive'>{errors.email.message}</p>
+                <p className='text-destructive text-sm'>
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
@@ -114,7 +113,7 @@ export default function QuoteForm() {
           <div className='space-y-2'>
             <label
               htmlFor='address'
-              className='text-sm font-medium text-foreground'
+              className='text-foreground text-sm font-medium'
             >
               Property Address *
             </label>
@@ -125,7 +124,9 @@ export default function QuoteForm() {
               {...register('address')}
             />
             {errors.address && (
-              <p className='text-sm text-destructive'>{errors.address.message}</p>
+              <p className='text-destructive text-sm'>
+                {errors.address.message}
+              </p>
             )}
           </div>
 
@@ -133,7 +134,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='monthlyConsumptionKwh'
-                className='text-sm font-medium text-foreground'
+                className='text-foreground text-sm font-medium'
               >
                 Monthly Energy Usage (kWh) *
               </label>
@@ -147,11 +148,11 @@ export default function QuoteForm() {
                 {...register('monthlyConsumptionKwh', { valueAsNumber: true })}
               />
               {errors.monthlyConsumptionKwh && (
-                <p className='text-sm text-destructive'>
+                <p className='text-destructive text-sm'>
                   {errors.monthlyConsumptionKwh.message}
                 </p>
               )}
-              <p className='text-xs text-muted-foreground'>
+              <p className='text-muted-foreground text-xs'>
                 Check your electricity bill for average monthly kWh usage
               </p>
             </div>
@@ -159,7 +160,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='downPayment'
-                className='text-sm font-medium text-foreground'
+                className='text-foreground text-sm font-medium'
               >
                 Down Payment ($) *
               </label>
@@ -173,17 +174,17 @@ export default function QuoteForm() {
                 {...register('downPayment', { valueAsNumber: true })}
               />
               {errors.downPayment && (
-                <p className='text-sm text-destructive'>
+                <p className='text-destructive text-sm'>
                   {errors.downPayment.message}
                 </p>
               )}
-              <p className='text-xs text-muted-foreground'>
+              <p className='text-muted-foreground text-xs'>
                 Amount you can pay upfront (can be $0)
               </p>
             </div>
           </div>
 
-          <div className='flex justify-end space-x-4 border-t border-border pt-6'>
+          <div className='flex justify-end space-x-4 border-t border-gray-200 pt-6 dark:border-gray-700'>
             <Button
               type='button'
               variant='outline'

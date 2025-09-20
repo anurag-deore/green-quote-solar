@@ -2,6 +2,7 @@
 
 import { DollarSign, FileText, Search, TrendingUp, Users } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -23,8 +24,8 @@ export default function AdminQuotesDashboard() {
           const data = await response.json()
           setQuotes(data.quotes || [])
         }
-      } catch (error) {
-        console.error('Failed to fetch quotes:', error)
+      } catch {
+        toast.error('Failed to fetch quotes')
       } finally {
         setLoading(false)
       }

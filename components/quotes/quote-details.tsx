@@ -1,34 +1,13 @@
 'use client'
 
-import {
-  ArrowLeft,
-  MapPin,
-  Zap,
-  DollarSign,
-  Calendar,
-  CreditCard,
-} from 'lucide-react'
+import { ArrowLeft, CreditCard, DollarSign, MapPin, Zap } from 'lucide-react'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
-import type { QuoteDetailsProps } from '@/lib/types'
 import { Offer } from '@/lib/services/pricing'
+import type { QuoteDetailsProps } from '@/lib/types'
 
 export default function QuoteDetails({ quote }: QuoteDetailsProps) {
-  const offers = quote.offers as Record<
-    string,
-    {
-      termYears: number
-      apr: number
-      principalUsed: number
-      monthlyPayment: number
-    }
-  >
-
-  // Debug logging
-  console.log('Quote offers:', offers)
-  console.log('Quote data:', quote)
-
   // Ensure offers is properly parsed
   const parsedOffers: Offer[] =
     typeof quote.offers === 'string' ? JSON.parse(quote.offers) : quote.offers

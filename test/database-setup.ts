@@ -4,7 +4,9 @@ import { PrismaClient } from '@prisma/client'
 export const testPrisma = new PrismaClient({
   datasources: {
     db: {
-      url: process.env.DATABASE_URL || 'postgresql://test:test@localhost:5432/green_quote_test',
+      url:
+        process.env.DATABASE_URL ||
+        'postgresql://test:test@localhost:5432/green_quote_test',
     },
   },
 })
@@ -38,6 +40,7 @@ export async function isTestDatabaseAvailable(): Promise<boolean> {
     await testPrisma.$disconnect()
     return true
   } catch (error) {
+    console.warn('Warning: Could not connect to test database:', error)
     return false
   }
 }
