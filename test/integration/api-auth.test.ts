@@ -25,13 +25,16 @@ describe('API Integration Tests - Authentication', () => {
   describe('POST /api/auth/register - User Registration', () => {
     it('should successfully register a new user (Happy Path)', async () => {
       const email = createUniqueEmail()
-      const request = new NextRequest('http://localhost:3000/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({ ...validRegistrationData, email }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
+      const request = new NextRequest(
+        'http://localhost:3000/api/auth/register',
+        {
+          method: 'POST',
+          body: JSON.stringify({ ...validRegistrationData, email }),
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
 
       const response = await registerUser(request)
       const responseData = await response.json()
@@ -62,16 +65,21 @@ describe('API Integration Tests - Authentication', () => {
         },
       })
 
-      const request = new NextRequest('http://localhost:3000/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({ ...validRegistrationData, email }),
-      })
+      const request = new NextRequest(
+        'http://localhost:3000/api/auth/register',
+        {
+          method: 'POST',
+          body: JSON.stringify({ ...validRegistrationData, email }),
+        }
+      )
 
       const response = await registerUser(request)
       const responseData = await response.json()
 
       expect(response.status).toBe(400)
-      expect(responseData.error).toBe('User with this email already exists')
+      expect(responseData.error.message).toBe(
+        'User with this email already exists'
+      )
     })
 
     it('should validate required fields', async () => {
@@ -82,16 +90,19 @@ describe('API Integration Tests - Authentication', () => {
         confirmPassword: '456',
       }
 
-      const request = new NextRequest('http://localhost:3000/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify(invalidData),
-      })
+      const request = new NextRequest(
+        'http://localhost:3000/api/auth/register',
+        {
+          method: 'POST',
+          body: JSON.stringify(invalidData),
+        }
+      )
 
       const response = await registerUser(request)
       const responseData = await response.json()
 
       expect(response.status).toBe(400)
-      expect(responseData.error).toBe('Invalid input data')
+      expect(responseData.error.message).toBe('Invalid input data')
     })
   })
 })

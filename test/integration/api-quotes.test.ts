@@ -18,18 +18,17 @@ vi.mock('@/lib/utils/logger', () => ({
 }))
 
 describe('API Integration Tests - Quotes', () => {
-  const createUniqueEmail = (name: string) => `${name}.${Date.now()}@example.com`
+  const createUniqueEmail = (name: string) =>
+    `${name}.${Date.now()}@example.com`
 
   // Test data
   const testUser = {
-    id: 'test-user-id',
     fullName: 'John Doe',
     email: createUniqueEmail('john'),
     role: 'USER',
   }
 
   const testAdmin = {
-    id: 'test-admin-id',
     fullName: 'Admin User',
     email: createUniqueEmail('admin'),
     role: 'ADMIN',
@@ -55,21 +54,20 @@ describe('API Integration Tests - Quotes', () => {
 
   describe('POST /api/quotes - Quote Creation', () => {
     it('should successfully create a quote with valid data (Happy Path)', async () => {
-      // Mock authenticated session
-      vi.mocked(getServerSession).mockResolvedValue({
-        user: testUser,
-      } as any)
-
       // Create test user in database
-      await prisma.user.create({
+      const createdUser = await prisma.user.create({
         data: {
-          id: testUser.id,
           fullName: testUser.fullName,
           email: testUser.email,
           passwordHash: await bcrypt.hash('password123', 12),
           isAdmin: false,
         },
       })
+
+      // Mock authenticated session
+      vi.mocked(getServerSession).mockResolvedValue({
+        user: { ...testUser, id: createdUser.id },
+      } as any)
 
       // Create request
       const request = new NextRequest('http://localhost:3000/api/quotes', {
@@ -90,7 +88,9 @@ describe('API Integration Tests - Quotes', () => {
       expect(responseData.quote).toHaveProperty('id')
       expect(responseData.quote.fullName).toBe(validQuoteData.fullName)
       expect(responseData.quote.email).toBe(validQuoteData.email)
-      expect(responseData.quote.monthlyConsumptionKwh).toBe(validQuoteData.monthlyConsumptionKwh)
+      expect(responseData.quote.monthlyConsumptionKwh).toBe(
+        validQuoteData.monthlyConsumptionKwh
+      )
       expect(responseData.quote.downPayment).toBe(validQuoteData.downPayment)
 
       // Assert calculated values
@@ -106,7 +106,7 @@ describe('API Integration Tests - Quotes', () => {
 
       // Verify database record was created
       const dbQuote = await prisma.quote.findFirst({
-        where: { userId: testUser.id },
+        where: { userId: createdUser.id },
       })
       expect(dbQuote).toBeTruthy()
       expect(dbQuote?.fullName).toBe(validQuoteData.fullName)
@@ -114,19 +114,18 @@ describe('API Integration Tests - Quotes', () => {
     })
 
     it('should reject quote when down payment exceeds system price', async () => {
-      vi.mocked(getServerSession).mockResolvedValue({
-        user: testUser,
-      } as any)
-
-      await prisma.user.create({
+      const createdUser = await prisma.user.create({
         data: {
-          id: testUser.id,
           fullName: testUser.fullName,
           email: testUser.email,
           passwordHash: await bcrypt.hash('password123', 12),
           isAdmin: false,
         },
       })
+
+      vi.mocked(getServerSession).mockResolvedValue({
+        user: { ...testUser, id: createdUser.id },
+      } as any)
 
       const excessiveDownPaymentData = {
         ...validQuoteData,
@@ -150,7 +149,7 @@ describe('API Integration Tests - Quotes', () => {
 
       // Verify no database record was created
       const dbQuote = await prisma.quote.findFirst({
-        where: { userId: testUser.id },
+        where: { userId: createdUser.id },
       })
       expect(dbQuote).toBeNull()
     })
@@ -180,7 +179,7 @@ describe('API Integration Tests - Quotes', () => {
       const responseData = await response.json()
 
       expect(response.status).toBe(400)
-      expect(responseData.error).toBe('Invalid input data')
+      expect(responseData.error.message).toBe('Invalid input data')
     })
 
     it('should return 401 for unauthenticated requests (Unauthorized Access)', async () => {
@@ -204,22 +203,21 @@ describe('API Integration Tests - Quotes', () => {
 
   describe('GET /api/quotes - Fetch User Quotes', () => {
     it('should return user quotes for authenticated user', async () => {
-      vi.mocked(getServerSession).mockResolvedValue({
-        user: testUser,
-      } as any)
-
-      await prisma.user.create({
+      const createdUser = await prisma.user.create({
         data: {
-          id: testUser.id,
           fullName: testUser.fullName,
           email: testUser.email,
           passwordHash: await bcrypt.hash('password123', 12),
         },
       })
 
+      vi.mocked(getServerSession).mockResolvedValue({
+        user: { ...testUser, id: createdUser.id },
+      } as any)
+
       await prisma.quote.create({
         data: {
-          userId: testUser.id,
+          userId: createdUser.id,
           fullName: 'Test Quote',
           email: 'test@example.com',
           address: '123 Test St',
@@ -242,19 +240,14 @@ describe('API Integration Tests - Quotes', () => {
 
       expect(response.status).toBe(200)
       expect(responseData.quotes).toHaveLength(1)
-      expect(responseData.quotes[0].userId).toBe(testUser.id)
+      expect(responseData.quotes[0].userId).toBe(createdUser.id)
     })
   })
 
   describe('GET /api/admin/quotes - Admin Route Authorization', () => {
     it('should allow admin access to all quotes', async () => {
-      vi.mocked(getServerSession).mockResolvedValue({
-        user: testAdmin,
-      } as any)
-
-      await prisma.user.create({
+      const createdAdmin = await prisma.user.create({
         data: {
-          id: testAdmin.id,
           fullName: testAdmin.fullName,
           email: testAdmin.email,
           passwordHash: await bcrypt.hash('admin123', 12),
@@ -262,28 +255,47 @@ describe('API Integration Tests - Quotes', () => {
         },
       })
 
-      const request = new NextRequest('http://localhost:3000/api/admin/quotes', {
-        method: 'GET',
-      })
+      vi.mocked(getServerSession).mockResolvedValue({
+        user: { ...testAdmin, id: createdAdmin.id },
+      } as any)
+
+      const request = new NextRequest(
+        'http://localhost:3000/api/admin/quotes',
+        {
+          method: 'GET',
+        }
+      )
 
       const response = await getAdminQuotes(request)
       expect(response.status).toBe(200)
     })
 
     it('should return 403 for regular user trying to access admin route (Forbidden)', async () => {
+      const createdUser = await prisma.user.create({
+        data: {
+          fullName: testUser.fullName,
+          email: testUser.email,
+          passwordHash: await bcrypt.hash('password123', 12),
+          isAdmin: false,
+        },
+      })
+
       vi.mocked(getServerSession).mockResolvedValue({
-        user: testUser, // Regular user
+        user: { ...testUser, id: createdUser.id }, // Regular user
       } as any)
 
-      const request = new NextRequest('http://localhost:3000/api/admin/quotes', {
-        method: 'GET',
-      })
+      const request = new NextRequest(
+        'http://localhost:3000/api/admin/quotes',
+        {
+          method: 'GET',
+        }
+      )
 
       const response = await getAdminQuotes(request)
       const responseData = await response.json()
 
       expect(response.status).toBe(403)
-      expect(responseData.error).toBe('Forbidden')
+      expect(responseData.error.message).toBe('Forbidden')
     })
   })
 })
