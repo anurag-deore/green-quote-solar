@@ -1,0 +1,39 @@
+echo "🚀 Running pre-push checks..."
+
+# Get the current branch name
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+echo "📋 Pushing to branch: $BRANCH"
+
+# Run all tests before pushing
+echo "🧪 Running all tests..."
+pnpm test:run --reporter=basic
+
+# Run integration tests
+echo "🔗 Running integration tests..."
+pnpm test:integration --run --reporter=basic
+
+# Run performance tests to catch regressions
+echo "⚡ Running performance tests..."
+pnpm test:performance --run --reporter=basic
+
+# Build the application to ensure it compiles
+echo "🏗️ Building application..."
+pnpm build
+
+# Check for potential security vulnerabilities
+echo "🔍 Checking for security vulnerabilities..."
+pnpm audit --audit-level moderate
+
+# Prevent pushing to main branch without proper review
+if [ "$BRANCH" = "main" ]; then
+  echo "⚠️ WARNING: You are pushing to the main branch!"
+  echo "Please ensure this has been properly reviewed."
+  read -p "Are you sure you want to continue? (y/N): " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+    echo "❌ Push cancelled."
+    exit 1
+  fi
+fi
+
+echo "✅ Pre-push checks completed successfully!"

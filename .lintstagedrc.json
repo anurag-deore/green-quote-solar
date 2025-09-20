@@ -1,0 +1,18 @@
+{
+  "*.{ts,tsx,js,jsx}": ["eslint --fix", "prettier --write"],
+  "*.{json,md,yml,yaml}": ["prettier --write"],
+  "*.{ts,tsx}": ["bash -c 'pnpm type-check'"],
+  "**/*.test.{ts,tsx,js,jsx}": ["vitest run --reporter=basic"],
+  "lib/**/*.{ts,tsx}": [
+    "bash -c 'echo \"🧪 Running tests for modified business logic...\" && pnpm test:unit --run --reporter=basic'"
+  ],
+  "app/api/**/*.{ts,tsx}": [
+    "bash -c 'echo \"🔗 Running API tests for modified endpoints...\" && pnpm test:integration --run --reporter=basic'"
+  ],
+  "package.json": [
+    "bash -c 'echo \"📦 Checking for security vulnerabilities in dependencies...\" && pnpm audit --audit-level moderate'"
+  ],
+  "prisma/schema.prisma": [
+    "bash -c 'echo \"🗄️ Validating Prisma schema...\" && pnpm db:generate'"
+  ]
+}

@@ -1,0 +1,22 @@
+echo "🔄 Post-merge hook running..."
+
+# Check if package.json was changed
+if git diff-tree -r --name-only --no-commit-id HEAD@{1} HEAD | grep --quiet "package.json"; then
+  echo "📦 package.json changed, installing dependencies..."
+  pnpm install
+fi
+
+# Check if prisma schema was changed
+if git diff-tree -r --name-only --no-commit-id HEAD@{1} HEAD | grep --quiet "prisma/schema.prisma"; then
+  echo "🗄️ Prisma schema changed, regenerating client..."
+  pnpm db:generate
+fi
+
+# Check if we're on main/develop and suggest running tests
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "develop" ]; then
+  echo "🧪 You're on $BRANCH branch. Consider running tests:"
+  echo "  pnpm validate"
+fi
+
+echo "✅ Post-merge hook completed!"

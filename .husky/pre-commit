@@ -1,0 +1,18 @@
+echo "🔍 Running pre-commit checks..."
+
+# Run lint-staged for staged files
+pnpm lint-staged
+
+# Run type checking on the entire project
+echo "🔧 Type checking..."
+pnpm type-check
+
+# Run security tests to catch any security issues
+echo "🛡️ Running security tests..."
+pnpm test:security --run --reporter=basic
+
+# Run unit tests to ensure core functionality works
+echo "🧪 Running unit tests..."
+pnpm test:unit --run --reporter=basic
+
+echo "✅ Pre-commit checks completed successfully!"

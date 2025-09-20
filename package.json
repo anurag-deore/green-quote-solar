@@ -20,6 +20,7 @@
     "test:security": "vitest run test/security",
     "test:performance": "vitest run test/performance",
     "test:coverage": "vitest run --coverage",
+    "validate": "pnpm type-check && pnpm lint && pnpm test:run",
     "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset",
@@ -27,7 +28,8 @@
     "docker:dev": "docker compose -f docker-compose.dev.yml up -d",
     "docker:dev:down": "docker compose -f docker-compose.dev.yml down",
     "docker:prod": "docker compose up --build",
-    "docker:prod:down": "docker compose down"
+    "docker:prod:down": "docker compose down",
+    "prepare": "husky"
   },
   "prisma": {
     "seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts"
