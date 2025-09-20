@@ -30,7 +30,7 @@ async function main() {
 
   // Optionally create a sample regular user
   const regularUserPasswordHash = await bcrypt.hash('user123', 12)
-  
+
   const regularUser = await prisma.user.upsert({
     where: { email: 'user@test.com' },
     update: {},
@@ -63,30 +63,26 @@ async function main() {
       principalUsed: 20000.0,
       riskBand: 'A',
       offers: {
-        financing: [
-          {
-            provider: 'SolarFinance Co',
-            rate: 4.5,
-            term: 20,
-            monthlyPayment: 126.32
-          },
-          {
-            provider: 'Green Energy Loans',
-            rate: 3.9,
-            term: 25,
-            monthlyPayment: 105.67
-          }
-        ],
-        leasing: [
-          {
-            provider: 'SunLease Corp',
-            monthlyPayment: 89.99,
-            term: 20,
-            buyoutOption: true
-          }
-        ]
-      }
-    }
+        '5': {
+          apr: 4.5,
+          termYears: 5,
+          principalUsed: 20000.0,
+          monthlyPayment: 372.16,
+        },
+        '10': {
+          apr: 4.5,
+          termYears: 10,
+          principalUsed: 20000.0,
+          monthlyPayment: 207.28,
+        },
+        '15': {
+          apr: 4.5,
+          termYears: 15,
+          principalUsed: 20000.0,
+          monthlyPayment: 152.98,
+        },
+      },
+    },
   })
 
   console.log('✅ Created sample quote:', {
@@ -103,7 +99,7 @@ main()
   .then(async () => {
     await prisma.$disconnect()
   })
-  .catch(async (e) => {
+  .catch(async e => {
     console.error('❌ Error during seeding:', e)
     await prisma.$disconnect()
     process.exit(1)
