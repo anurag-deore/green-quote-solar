@@ -35,8 +35,8 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
   return (
     <div className='mx-auto max-w-4xl space-y-6'>
       {/* Header */}
-      <div className='flex items-center justify-between'>
-        <div className='flex items-center space-x-4'>
+      <div className='flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0'>
+        <div className='flex flex-col space-y-4 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-4'>
           <Link href='/admin/quotes'>
             <Button variant='outline' size='sm'>
               <ArrowLeft className='mr-2 h-4 w-4' />
@@ -44,10 +44,10 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
             </Button>
           </Link>
           <div>
-            <h1 className='text-foreground text-3xl font-bold'>
+            <h1 className='text-foreground text-2xl font-bold sm:text-3xl'>
               Quote Details (Admin View)
             </h1>
-            <p className='text-muted-foreground'>
+            <p className='text-muted-foreground text-sm sm:text-base'>
               Created on {new Date(quote.createdAt).toLocaleDateString()}
             </p>
           </div>
@@ -70,16 +70,16 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
       </div>
 
       {/* Customer Information - Admin Priority */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:text-xl'>
           Customer Information
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6'>
           <div className='flex items-center space-x-3'>
             <User className='text-chart-2 h-5 w-5' />
             <div>
               <p className='text-muted-foreground text-sm'>Customer Name</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {quote.user?.fullName}
               </p>
             </div>
@@ -88,7 +88,7 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
             <Mail className='text-primary h-5 w-5' />
             <div>
               <p className='text-muted-foreground text-sm'>Email Address</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {quote.user?.email}
               </p>
             </div>
@@ -97,14 +97,16 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
             <MapPin className='text-destructive h-5 w-5' />
             <div>
               <p className='text-muted-foreground text-sm'>Property Address</p>
-              <p className='text-foreground font-semibold'>{quote.address}</p>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
+                {quote.address}
+              </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
             <Calendar className='h-5 w-5 text-purple-600' />
             <div>
               <p className='text-muted-foreground text-sm'>Quote Date</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {new Date(quote.createdAt).toLocaleDateString()}
               </p>
             </div>
@@ -113,43 +115,43 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
       </div>
 
       {/* System Summary */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:text-xl'>
           System Summary
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4'>
           <div className='flex items-center space-x-3'>
-            <Zap className='text-chart-4 h-8 w-8' />
+            <Zap className='text-chart-4 h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>Monthly Usage</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {quote.monthlyConsumptionKwh} kWh
               </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <Zap className='text-chart-2 h-8 w-8' />
+            <Zap className='text-chart-2 h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>System Size</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {quote.systemSizeKw} kW
               </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <DollarSign className='text-primary h-8 w-8' />
+            <DollarSign className='text-primary h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>System Price</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {formatCurrency(quote.systemPrice)}
               </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <CreditCard className='h-8 w-8 text-purple-600' />
+            <CreditCard className='h-6 w-6 text-purple-600 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>Down Payment</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {formatCurrency(quote.downPayment)}
               </p>
             </div>
@@ -158,15 +160,15 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
       </div>
 
       {/* Financing Options */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-6 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:mb-6 sm:text-xl'>
           Financing Options
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
+        <div className='grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3'>
           {Object.entries(parsedOffers).map(([term, offer]) => (
             <div
               key={term}
-              className={`rounded-lg border-2 p-6 transition-colors ${
+              className={`rounded-lg border-2 p-4 transition-colors sm:p-6 ${
                 term === '10' ? 'border-primary bg-primary/10' : 'border-border'
               }`}
             >
@@ -229,18 +231,6 @@ export default function AdminQuoteDetails({ quote }: AdminQuoteDetailsProps) {
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Admin Actions */}
-      <div className='bg-muted/30 border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
-          Admin Actions
-        </h2>
-        <div className='flex gap-4'>
-          <Button variant='outline'>Export Quote</Button>
-          <Button variant='outline'>Contact Customer</Button>
-          <Button variant='outline'>Edit Quote</Button>
         </div>
       </div>
     </div>

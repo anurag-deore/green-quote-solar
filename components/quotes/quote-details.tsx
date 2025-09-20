@@ -1,11 +1,19 @@
 'use client'
 
-import { ArrowLeft, CreditCard, DollarSign, MapPin, Zap } from 'lucide-react'
+import {
+  ArrowLeft,
+  CreditCard,
+  DollarSign,
+  Download,
+  MapPin,
+  Zap,
+} from 'lucide-react'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
 import { Offer } from '@/lib/services/pricing'
 import type { QuoteDetailsProps } from '@/lib/types'
+import { generateQuotePDF } from '@/lib/utils/pdf-generator'
 
 export default function QuoteDetails({ quote }: QuoteDetailsProps) {
   // Ensure offers is properly parsed
@@ -23,27 +31,43 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
     return `${rate.toFixed(2)}%`
   }
 
+  const handleDownloadPDF = () => {
+    generateQuotePDF(quote)
+  }
+
   return (
     <div className='mx-auto max-w-4xl space-y-6'>
       {/* Header */}
-      <div className='flex items-center justify-between'>
-        <div className='flex items-center space-x-4'>
+      <div className='space-y-4'>
+        {/* Navigation */}
+        <div className='flex items-center justify-between'>
           <Link href='/quotes'>
             <Button variant='outline' size='sm'>
               <ArrowLeft className='mr-2 h-4 w-4' />
               Back to Quotes
             </Button>
           </Link>
+          <Button
+            onClick={handleDownloadPDF}
+            variant='outline'
+            size='sm'
+            className='bg-primary/10 hover:bg-primary/20 text-primary border-primary/20'
+          >
+            <Download className='mr-2 h-4 w-4' />
+            Download PDF
+          </Button>
+        </div>
+
+        {/* Title and Info */}
+        <div className='flex flex-col space-y-2 sm:flex-row sm:items-center sm:justify-between sm:space-y-0'>
           <div>
-            <h1 className='text-foreground text-3xl font-bold'>
+            <h1 className='text-foreground text-2xl font-bold sm:text-3xl'>
               Solar Quote Details
             </h1>
-            <p className='text-muted-foreground'>
+            <p className='text-muted-foreground text-sm sm:text-base'>
               Created on {new Date(quote.createdAt).toLocaleDateString()}
             </p>
           </div>
-        </div>
-        <div className='flex items-center space-x-2'>
           <span
             className={`inline-flex rounded-full px-3 py-1 text-sm font-semibold ${
               quote.riskBand === 'A'
@@ -61,41 +85,43 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
       </div>
 
       {/* Quote Summary */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:text-xl'>
           Quote Summary
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4'>
           <div className='flex items-center space-x-3'>
-            <MapPin className='text-chart-2 h-8 w-8' />
+            <MapPin className='text-chart-2 h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>Address</p>
-              <p className='text-foreground font-semibold'>{quote.address}</p>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
+                {quote.address}
+              </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <Zap className='text-chart-4 h-8 w-8' />
+            <Zap className='text-chart-4 h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>System Size</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {quote.systemSizeKw} kW
               </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <DollarSign className='text-primary h-8 w-8' />
+            <DollarSign className='text-primary h-6 w-6 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>System Price</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {formatCurrency(quote.systemPrice)}
               </p>
             </div>
           </div>
           <div className='flex items-center space-x-3'>
-            <CreditCard className='h-8 w-8 text-purple-600' />
+            <CreditCard className='h-6 w-6 text-purple-600 sm:h-8 sm:w-8' />
             <div>
               <p className='text-muted-foreground text-sm'>Down Payment</p>
-              <p className='text-foreground font-semibold'>
+              <p className='text-foreground text-sm font-semibold sm:text-base'>
                 {formatCurrency(quote.downPayment)}
               </p>
             </div>
@@ -104,30 +130,34 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
       </div>
 
       {/* Customer Information */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:text-xl'>
           Customer Information
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6'>
           <div>
             <p className='text-muted-foreground text-sm'>Full Name</p>
-            <p className='text-foreground font-semibold'>{quote.fullName}</p>
+            <p className='text-foreground text-sm font-semibold sm:text-base'>
+              {quote.fullName}
+            </p>
           </div>
           <div>
             <p className='text-muted-foreground text-sm'>Email</p>
-            <p className='text-foreground font-semibold'>{quote.email}</p>
+            <p className='text-foreground text-sm font-semibold sm:text-base'>
+              {quote.email}
+            </p>
           </div>
           <div>
             <p className='text-muted-foreground text-sm'>
               Monthly Energy Usage
             </p>
-            <p className='text-foreground font-semibold'>
+            <p className='text-foreground text-sm font-semibold sm:text-base'>
               {quote.monthlyConsumptionKwh} kWh
             </p>
           </div>
           <div>
             <p className='text-muted-foreground text-sm'>Amount Financed</p>
-            <p className='text-foreground font-semibold'>
+            <p className='text-foreground text-sm font-semibold sm:text-base'>
               {formatCurrency(quote.principalUsed)}
             </p>
           </div>
@@ -135,15 +165,15 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
       </div>
 
       {/* Financing Options */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-6 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:mb-6 sm:text-xl'>
           Financing Options
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
+        <div className='grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3'>
           {Object.entries(parsedOffers).map(([term, offer]) => (
             <div
               key={term}
-              className={`rounded-lg border-2 p-6 transition-colors ${
+              className={`rounded-lg border-2 p-4 transition-colors sm:p-6 ${
                 term === '10'
                   ? 'border-primary bg-primary/10'
                   : 'border-border hover:border-primary/50'
@@ -206,29 +236,19 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
                   </div>
                 </div>
               </div>
-
-              <Button
-                className={`mt-4 w-full ${
-                  term === '10'
-                    ? 'bg-primary hover:bg-primary/90'
-                    : 'bg-muted hover:bg-muted/80'
-                }`}
-              >
-                Select {offer.termYears}-Year Plan
-              </Button>
             </div>
           ))}
         </div>
       </div>
 
       {/* Savings Projection */}
-      <div className='bg-card border-border rounded-lg border p-6 shadow-sm'>
-        <h2 className='text-foreground mb-4 text-xl font-semibold'>
+      <div className='bg-card border-border rounded-lg border p-4 shadow-sm sm:p-6'>
+        <h2 className='text-foreground mb-4 text-lg font-semibold sm:text-xl'>
           Estimated Savings
         </h2>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6'>
           <div className='text-center'>
-            <p className='text-primary text-2xl font-bold'>
+            <p className='text-primary text-xl font-bold sm:text-2xl'>
               ${Math.round(quote.monthlyConsumptionKwh * 0.12).toLocaleString()}
             </p>
             <p className='text-muted-foreground text-sm'>
@@ -236,7 +256,7 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
             </p>
           </div>
           <div className='text-center'>
-            <p className='text-primary text-2xl font-bold'>
+            <p className='text-primary text-xl font-bold sm:text-2xl'>
               $
               {Math.round(
                 quote.monthlyConsumptionKwh * 0.12 * 12
@@ -245,7 +265,7 @@ export default function QuoteDetails({ quote }: QuoteDetailsProps) {
             <p className='text-muted-foreground text-sm'>Annual Savings</p>
           </div>
           <div className='text-center'>
-            <p className='text-primary text-2xl font-bold'>
+            <p className='text-primary text-xl font-bold sm:text-2xl'>
               $
               {Math.round(
                 quote.monthlyConsumptionKwh * 0.12 * 12 * 25

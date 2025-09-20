@@ -16,13 +16,11 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className='bg-muted/30 min-h-screen'>
       <DashboardHeader session={session} />
-      <div className="flex">
+      <div className='flex'>
         <DashboardSidebar session={session} />
-        <main className="flex-1 p-6">
-          {children}
-        </main>
+        <main className='flex-1 p-4 sm:p-6 lg:ml-0'>{children}</main>
       </div>
     </div>
   )
