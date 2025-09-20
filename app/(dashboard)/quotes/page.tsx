@@ -18,10 +18,10 @@ export default async function QuotesPage() {
   return (
     <div className="container mx-auto py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-3xl font-bold text-foreground">
           My Solar Quotes
         </h1>
-        <p className="text-gray-600 dark:text-gray-300 mt-2">
+        <p className="text-muted-foreground mt-2">
           Manage your solar quotes and track your savings
         </p>
       </div>

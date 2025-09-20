@@ -2,7 +2,8 @@
 
 import { signOut } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
-import { LogOut, User, Sun } from 'lucide-react'
+import { LogOut, User, Sun, Leaf } from 'lucide-react'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import type { Session } from 'next-auth'
 
 interface DashboardHeaderProps {
@@ -15,18 +16,18 @@ export default function DashboardHeader({ session }: DashboardHeaderProps) {
   }
 
   return (
-    <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+    <header className="bg-background shadow-sm border-b border-border">
       <div className="px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <Sun className="h-8 w-8 text-green-600" />
-              <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+              <Leaf className="h-8 w-8 text-green-500" />
+              <h1 className="text-xl font-bold text-foreground">
                 Green Quote
               </h1>
             </div>
             {session.user.role === 'ADMIN' && (
-              <span className="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">
+              <span className="bg-destructive/10 text-destructive text-xs font-medium px-2.5 py-0.5 rounded">
                 Admin
               </span>
             )}
@@ -34,11 +35,12 @@ export default function DashboardHeader({ session }: DashboardHeaderProps) {
 
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <User className="h-5 w-5 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <User className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm font-medium text-foreground">
                 {session.user.name || session.user.email}
               </span>
             </div>
+            <ThemeToggle />
             <Button
               variant="outline"
               size="sm"

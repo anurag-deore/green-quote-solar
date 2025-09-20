@@ -62,7 +62,7 @@ export default function RegisterForm() {
           {...register('fullName')}
         />
         {errors.fullName && (
-          <p className="text-sm text-red-600">{errors.fullName.message}</p>
+          <p className="text-sm text-destructive">{errors.fullName.message}</p>
         )}
       </div>
 
@@ -77,7 +77,7 @@ export default function RegisterForm() {
           {...register('email')}
         />
         {errors.email && (
-          <p className="text-sm text-red-600">{errors.email.message}</p>
+          <p className="text-sm text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -92,7 +92,7 @@ export default function RegisterForm() {
           {...register('password')}
         />
         {errors.password && (
-          <p className="text-sm text-red-600">{errors.password.message}</p>
+          <p className="text-sm text-destructive">{errors.password.message}</p>
         )}
       </div>
 
@@ -107,7 +107,7 @@ export default function RegisterForm() {
           {...register('confirmPassword')}
         />
         {errors.confirmPassword && (
-          <p className="text-sm text-red-600">{errors.confirmPassword.message}</p>
+          <p className="text-sm text-destructive">{errors.confirmPassword.message}</p>
         )}
       </div>
 

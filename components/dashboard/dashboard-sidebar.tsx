@@ -37,7 +37,7 @@ export default function DashboardSidebar({ session }: DashboardSidebarProps) {
   const navigation = session.user.role === 'ADMIN' ? adminNavigation : userNavigation
 
   return (
-    <aside className="w-64 bg-white dark:bg-gray-800 shadow-sm border-r border-gray-200 dark:border-gray-700 min-h-screen">
+    <aside className="w-64 bg-sidebar shadow-sm border-r border-sidebar-border min-h-screen">
       <nav className="p-6">
         <ul className="space-y-2">
           {navigation.map((item) => {
@@ -49,8 +49,8 @@ export default function DashboardSidebar({ session }: DashboardSidebarProps) {
                   className={cn(
                     'flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
-                      : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                      ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                   )}
                 >
                   <item.icon className="h-5 w-5" />

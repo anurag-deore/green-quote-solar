@@ -60,12 +60,12 @@ export default function QuoteForm() {
 
   return (
     <div className='mx-auto max-w-2xl'>
-      <div className='rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800'>
+      <div className='rounded-lg border border-border bg-card p-6 shadow-sm'>
         <div className='mb-6'>
-          <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+          <h2 className='text-2xl font-bold text-foreground'>
             Get Your Solar Quote
           </h2>
-          <p className='mt-2 text-gray-600 dark:text-gray-300'>
+          <p className='mt-2 text-muted-foreground'>
             Fill out the form below to get personalized solar financing options
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='fullName'
-                className='text-sm font-medium text-gray-700 dark:text-gray-300'
+                className='text-sm font-medium text-foreground'
               >
                 Full Name *
               </label>
@@ -86,7 +86,7 @@ export default function QuoteForm() {
                 {...register('fullName')}
               />
               {errors.fullName && (
-                <p className='text-sm text-red-600'>
+                <p className='text-sm text-destructive'>
                   {errors.fullName.message}
                 </p>
               )}
@@ -95,7 +95,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='email'
-                className='text-sm font-medium text-gray-700 dark:text-gray-300'
+                className='text-sm font-medium text-foreground'
               >
                 Email Address *
               </label>
@@ -106,7 +106,7 @@ export default function QuoteForm() {
                 {...register('email')}
               />
               {errors.email && (
-                <p className='text-sm text-red-600'>{errors.email.message}</p>
+                <p className='text-sm text-destructive'>{errors.email.message}</p>
               )}
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function QuoteForm() {
           <div className='space-y-2'>
             <label
               htmlFor='address'
-              className='text-sm font-medium text-gray-700 dark:text-gray-300'
+              className='text-sm font-medium text-foreground'
             >
               Property Address *
             </label>
@@ -125,7 +125,7 @@ export default function QuoteForm() {
               {...register('address')}
             />
             {errors.address && (
-              <p className='text-sm text-red-600'>{errors.address.message}</p>
+              <p className='text-sm text-destructive'>{errors.address.message}</p>
             )}
           </div>
 
@@ -133,7 +133,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='monthlyConsumptionKwh'
-                className='text-sm font-medium text-gray-700 dark:text-gray-300'
+                className='text-sm font-medium text-foreground'
               >
                 Monthly Energy Usage (kWh) *
               </label>
@@ -147,11 +147,11 @@ export default function QuoteForm() {
                 {...register('monthlyConsumptionKwh', { valueAsNumber: true })}
               />
               {errors.monthlyConsumptionKwh && (
-                <p className='text-sm text-red-600'>
+                <p className='text-sm text-destructive'>
                   {errors.monthlyConsumptionKwh.message}
                 </p>
               )}
-              <p className='text-xs text-gray-500'>
+              <p className='text-xs text-muted-foreground'>
                 Check your electricity bill for average monthly kWh usage
               </p>
             </div>
@@ -159,7 +159,7 @@ export default function QuoteForm() {
             <div className='space-y-2'>
               <label
                 htmlFor='downPayment'
-                className='text-sm font-medium text-gray-700 dark:text-gray-300'
+                className='text-sm font-medium text-foreground'
               >
                 Down Payment ($) *
               </label>
@@ -173,17 +173,17 @@ export default function QuoteForm() {
                 {...register('downPayment', { valueAsNumber: true })}
               />
               {errors.downPayment && (
-                <p className='text-sm text-red-600'>
+                <p className='text-sm text-destructive'>
                   {errors.downPayment.message}
                 </p>
               )}
-              <p className='text-xs text-gray-500'>
+              <p className='text-xs text-muted-foreground'>
                 Amount you can pay upfront (can be $0)
               </p>
             </div>
           </div>
 
-          <div className='flex justify-end space-x-4 border-t border-gray-200 pt-6 dark:border-gray-700'>
+          <div className='flex justify-end space-x-4 border-t border-border pt-6'>
             <Button
               type='button'
               variant='outline'
@@ -195,7 +195,7 @@ export default function QuoteForm() {
             <Button
               type='submit'
               disabled={isLoading}
-              className='bg-green-600 hover:bg-green-700'
+              className='bg-primary hover:bg-primary/90'
             >
               {isLoading ? 'Creating Quote...' : 'Get pre-qualification'}
             </Button>
