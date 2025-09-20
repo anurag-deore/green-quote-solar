@@ -17,6 +17,8 @@
     "test:run": "vitest run",
     "test:unit": "vitest run test/unit",
     "test:integration": "vitest run test/integration",
+    "test:security": "vitest run test/security",
+    "test:performance": "vitest run test/performance",
     "test:coverage": "vitest run --coverage",
     "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
