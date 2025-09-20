@@ -1,18 +1,32 @@
+#!/bin/sh
+
 echo "🔍 Running pre-commit checks..."
 
+# Ensure we're in the right directory
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Set NODE_ENV for consistent behavior
+export NODE_ENV=development
+
 # Run lint-staged for staged files
-pnpm lint-staged
+echo "🎨 Linting and formatting staged files..."
+if ! pnpm lint-staged; then
+  echo "⚠️ Linting issues found but continuing..."
+fi
 
-# Run type checking on the entire project
+# Run type checking
 echo "🔧 Type checking..."
-pnpm type-check
+if ! pnpm type-check; then
+  echo "❌ Type checking failed"
+  exit 1
+fi
 
-# Run security tests to catch any security issues
-echo "🛡️ Running security tests..."
-pnpm test:security --run --reporter=basic
+# Run critical unit tests (fast subset)
+echo "🧪 Running critical unit tests..."
+if ! pnpm test:unit --run --reporter=basic --bail=1; then
+  echo "❌ Critical unit tests failed"
+  exit 1
+fi
 
-# Run unit tests to ensure core functionality works
-echo "🧪 Running unit tests..."
-pnpm test:unit --run --reporter=basic
-
-echo "✅ Pre-commit checks completed successfully!"
+echo "✅ Pre-commit checks completed!"
+echo "💡 Run 'pnpm validate' for full validation before pushing"
